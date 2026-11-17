@@ -18,3 +18,13 @@ services:
       REPLAY_START: ${REPLAY_START:-2025-02-01 00:00}
       REPLAY_END: ${REPLAY_END:-2025-04-30 23:00}
       REPLAY_SPEED: ${REPLAY_SPEED:-3600}
+
+  twin:
+    build: ./twin
+    depends_on:
+      - mosquitto
+    volumes:
+      - ./data/processed:/app/data/processed:ro
+    environment:
+      MQTT_HOST: mosquitto
+      REPLAY_START: ${REPLAY_START:-2025-02-01 00:00}
