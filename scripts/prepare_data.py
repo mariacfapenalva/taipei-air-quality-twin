@@ -101,8 +101,10 @@ import os
 
 os.makedirs("data/processed", exist_ok=True)
 
-clean.to_csv("data/processed/readings_2025.csv.gz", index=False)
-print("Saved data/processed/readings_2025.csv.gz")
+clean.to_csv("data/processed/readings.csv.gz", index=False)
+print("Saved data/processed/readings.csv.gz")
+
+
 
 STATION_TYPES = {
     "11": "general", "12": "general", "13": "general", "14": "general",
