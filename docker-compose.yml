@@ -1,0 +1,20 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  replay:
+    build: ./replay
+    depends_on:
+      - mosquitto
+    volumes:
+      - ./data/processed:/data:ro
+    environment:
+      MQTT_HOST: mosquitto
+      DATA_FILE: /data/readings_2025.csv.gz
+      REPLAY_START: ${REPLAY_START:-2025-10-01 00:00}
+      REPLAY_END: ${REPLAY_END:-2025-12-31 23:00}
+      REPLAY_SPEED: ${REPLAY_SPEED:-3600}
