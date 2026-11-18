@@ -45,6 +45,7 @@ class TwinState:
         self.history = {s: {} for s in self.sensors}   # sensor -> {hour: value}
         self.events = []           # everything that happened, newest last
         self.forecasts = {}        # (station, time) -> forecast PM2.5, from Step 4
+        self.fidelity = {}         # how good the forecasts are, from Step 4 part 3
 
         # Initial values of the state (the "initial situation")
         for s in self.sensors:
@@ -55,6 +56,7 @@ class TwinState:
                 episode="Normal", hours_above=0, hours_below=0,
                 wind_speed=None, wind_dir=None, upwind_alert=False,
                 forecast_pm25=None, forecast_for=None, forecast_warning=False,
+                mae_model_72h=None, mae_persistence_72h=None, anomaly=False,
             )
 
     # ------------------------------------------------------------------ helpers
@@ -220,10 +222,12 @@ class TwinState:
                 st: {k: g.nodes[st][k] for k in
                      ["aqi", "level", "main_pollutant", "episode", "wind_speed", "wind_dir",
                       "upwind_alert", "forecast_pm25", "forecast_for", "forecast_warning",
+                      "mae_model_72h", "mae_persistence_72h", "anomaly",
                       "latitude", "longitude"]}
                 for st in self.stations
             },
             "sensors": {s: {k: g.nodes[s][k] for k in ["value", "time", "status"]} for s in self.sensors},
             "upwind": [[a, b] for a, b, rel in g.edges(keys=True) if rel == "upwindOf"],
+            "fidelity": self.fidelity,
             "events": self.events[-20:],
         }

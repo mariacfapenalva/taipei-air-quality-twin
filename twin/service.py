@@ -16,6 +16,7 @@ from datetime import datetime, timedelta
 import pandas as pd
 import paho.mqtt.client as mqtt
 
+from fidelity import FidelityMonitor
 from forecaster import Forecaster
 from rdf_export import to_rdf
 from state import TwinState
@@ -25,11 +26,13 @@ DATA_FILE = os.getenv("DATA_FILE", "data/processed/readings.csv.gz")
 REPLAY_START = os.getenv("REPLAY_START", "2025-02-01 00:00")   # Taipei time
 WARMUP_HOURS = int(os.getenv("WARMUP_HOURS", "30"))
 MODEL_FILE = os.getenv("MODEL_FILE", "twin/model/pm25_model.joblib")
+INFO_FILE = os.getenv("INFO_FILE", "twin/model/model_info.json")
 MQTT_HOST = os.getenv("MQTT_HOST", "localhost")
 MQTT_PORT = int(os.getenv("MQTT_PORT", "1883"))
 
 twin = TwinState()
 forecaster = Forecaster(MODEL_FILE)
+fidelity = FidelityMonitor(INFO_FILE)
 
 
 # ---------------- 1. Initial situation: warm up with the hours before the replay ----------------
@@ -76,11 +79,12 @@ def on_message(client, userdata, msg):
         # Action clockTick: the previous hour is complete, update and publish the state
         events = twin.clock_tick(timestamp)
         if twin.now is not None:
+            events += fidelity.update(twin)       # Step 4: compare old forecasts with reality
             events += forecaster.update(twin)     # Step 4: ML forecast, added to the graph
             client.publish("taipei/twin/state", json.dumps(twin.snapshot()), qos=1, retain=True)
             client.publish("taipei/twin/rdf", to_rdf(twin).serialize(format="turtle"), qos=1, retain=True)
             in_episode = [st for st in twin.stations if twin.graph.nodes[st]["episode"] == "Episode"]
-            print(f"{twin.now:%Y-%m-%d %H:%M}  episodes: {', '.join(in_episode) or '-'}")
+            print(f"{twin.now:%Y-%m-%d %H:%M}  episodes: {', '.join(in_episode) or '-'}   model: {fidelity.state}")
         publish_events(client, events)
     else:
         # Action reading
