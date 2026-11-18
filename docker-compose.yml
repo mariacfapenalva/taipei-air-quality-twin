@@ -28,3 +28,4 @@ services:
     environment:
       MQTT_HOST: mosquitto
       REPLAY_START: ${REPLAY_START:-2025-02-01 00:00}
+      MODEL_FILE: model/pm25_model.joblib

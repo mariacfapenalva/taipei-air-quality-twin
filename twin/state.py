@@ -15,7 +15,7 @@ from datetime import timedelta
 from aqi import compute_aqi, indicators_from_history
 from knowledge_graph import build_graph
 
-HISTORY_HOURS = 24          # how many hours of history we keep per sensor
+HISTORY_HOURS = 30          # how many hours of history we keep per sensor (the forecast needs 25)
 SILENT_AFTER_HOURS = 2      # a sensor is Silent after this many hours without a reading
 EPISODE_HOURS = 3           # hours in a row needed to start or end an episode
 EPISODE_AQI = 100           # an episode means AQI above this value (worse than Moderate)
@@ -44,6 +44,7 @@ class TwinState:
         self.current_hour = None   # the hour whose readings are arriving now
         self.history = {s: {} for s in self.sensors}   # sensor -> {hour: value}
         self.events = []           # everything that happened, newest last
+        self.forecasts = {}        # (station, time) -> forecast PM2.5, from Step 4
 
         # Initial values of the state (the "initial situation")
         for s in self.sensors:
@@ -53,6 +54,7 @@ class TwinState:
                 aqi=None, level=None, main_pollutant=None,
                 episode="Normal", hours_above=0, hours_below=0,
                 wind_speed=None, wind_dir=None, upwind_alert=False,
+                forecast_pm25=None, forecast_for=None, forecast_warning=False,
             )
 
     # ------------------------------------------------------------------ helpers
@@ -217,7 +219,8 @@ class TwinState:
             "stations": {
                 st: {k: g.nodes[st][k] for k in
                      ["aqi", "level", "main_pollutant", "episode", "wind_speed", "wind_dir",
-                      "upwind_alert", "latitude", "longitude"]}
+                      "upwind_alert", "forecast_pm25", "forecast_for", "forecast_warning",
+                      "latitude", "longitude"]}
                 for st in self.stations
             },
             "sensors": {s: {k: g.nodes[s][k] for k in ["value", "time", "status"]} for s in self.sensors},

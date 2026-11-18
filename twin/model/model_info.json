@@ -1,0 +1,36 @@
+{
+  "model": "gradient boosting, polluted hours weighted x4",
+  "target": "PM2.5 in 3 hours (ug/m3)",
+  "trained_on": "2024-01-01 00:00:00+08:00 to 2025-01-31 20:00:00+08:00",
+  "check_period": "2024-12-01 to 2025-01-31",
+  "check_results": {
+    "persistence (same as now)": {
+      "mae": 3.928,
+      "mae_polluted": 9.663,
+      "warnings_caught": 0.524,
+      "warnings_correct": 0.519,
+      "f1": 0.521
+    },
+    "linear regression": {
+      "mae": 3.544,
+      "mae_polluted": 10.732,
+      "warnings_caught": 0.393,
+      "warnings_correct": 0.608,
+      "f1": 0.477
+    },
+    "gradient boosting": {
+      "mae": 3.505,
+      "mae_polluted": 10.727,
+      "warnings_caught": 0.434,
+      "warnings_correct": 0.616,
+      "f1": 0.509
+    },
+    "gradient boosting, weighted": {
+      "mae": 3.563,
+      "mae_polluted": 9.263,
+      "warnings_caught": 0.544,
+      "warnings_correct": 0.533,
+      "f1": 0.538
+    }
+  }
+}

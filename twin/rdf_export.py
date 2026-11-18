@@ -28,7 +28,7 @@ def ontology(g):
     g.add((TW.upwindOf, RDFS.subPropertyOf, TW.neighbourOf))
     g.add((TW.mainPollutant, RDF.type, OWL.ObjectProperty))
     for p in ["aqi", "level", "episodeState", "sensorStatus", "upwindAlert",
-              "windSpeed", "windDirection"]:
+              "windSpeed", "windDirection", "forecastPM25", "forecastWarning"]:
         g.add((TW[p], RDF.type, OWL.DatatypeProperty))
 
 
@@ -62,6 +62,9 @@ def to_rdf(twin):
             g.add((s, TW.mainPollutant, TW[d["main_pollutant"].replace(".", "")]))
         g.add((s, TW.episodeState, Literal(d["episode"])))
         g.add((s, TW.upwindAlert, Literal(d["upwind_alert"])))
+        if d.get("forecast_pm25") is not None:
+            g.add((s, TW.forecastPM25, Literal(d["forecast_pm25"], datatype=XSD.decimal)))
+            g.add((s, TW.forecastWarning, Literal(d["forecast_warning"])))
         if d["wind_speed"] is not None:
             g.add((s, TW.windSpeed, Literal(d["wind_speed"], datatype=XSD.decimal)))
             g.add((s, TW.windDirection, Literal(d["wind_dir"], datatype=XSD.decimal)))

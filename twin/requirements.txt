@@ -2,3 +2,5 @@ pandas
 paho-mqtt>=2.0
 networkx
 rdflib
+scikit-learn==1.9.1
+joblib
