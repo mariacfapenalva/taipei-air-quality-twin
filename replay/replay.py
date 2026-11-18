@@ -40,13 +40,12 @@ print("Connected to the broker")
 readings_per_hour = {T: group for T, group in period.groupby("timestamp")}
 all_hours = pd.date_range(start, end, freq="h")
 
-T0 = start               
-t0 = time.monotonic()    
-
 START_DELAY = float(os.getenv("START_DELAY", "10"))
 print(f"Waiting {START_DELAY} seconds so the twin can get ready")
 time.sleep(START_DELAY)
 
+T0 = start              
+t0 = time.monotonic()    
 for T in all_hours:
     send_at = t0 + (T - T0).total_seconds() / REPLAY_SPEED
     wait = send_at - time.monotonic()

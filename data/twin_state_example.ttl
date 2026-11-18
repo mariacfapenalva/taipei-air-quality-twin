@@ -1,0 +1,674 @@
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix tw: <http://example.org/taipei-twin#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+tw:aqi a owl:DatatypeProperty .
+
+tw:episodeState a owl:DatatypeProperty .
+
+tw:level a owl:DatatypeProperty .
+
+tw:mainPollutant a owl:ObjectProperty .
+
+tw:obs_datong_co a sosa:Observation ;
+    sosa:hasSimpleResult 2.37 ;
+    sosa:madeBySensor tw:datong_co ;
+    sosa:observedProperty tw:CO ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_datong_no2 a sosa:Observation ;
+    sosa:hasSimpleResult 58.0 ;
+    sosa:madeBySensor tw:datong_no2 ;
+    sosa:observedProperty tw:NO2 ;
+    sosa:resultTime "2025-02-12T12:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_datong_o3 a sosa:Observation ;
+    sosa:hasSimpleResult 1.0 ;
+    sosa:madeBySensor tw:datong_o3 ;
+    sosa:observedProperty tw:O3 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_datong_pm10 a sosa:Observation ;
+    sosa:hasSimpleResult 90.0 ;
+    sosa:madeBySensor tw:datong_pm10 ;
+    sosa:observedProperty tw:PM10 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_datong_pm25 a sosa:Observation ;
+    sosa:hasSimpleResult 56.0 ;
+    sosa:madeBySensor tw:datong_pm25 ;
+    sosa:observedProperty tw:PM25 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_guting_co a sosa:Observation ;
+    sosa:hasSimpleResult 0.56 ;
+    sosa:madeBySensor tw:guting_co ;
+    sosa:observedProperty tw:CO ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_guting_no2 a sosa:Observation ;
+    sosa:hasSimpleResult 27.0 ;
+    sosa:madeBySensor tw:guting_no2 ;
+    sosa:observedProperty tw:NO2 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_guting_o3 a sosa:Observation ;
+    sosa:hasSimpleResult 20.0 ;
+    sosa:madeBySensor tw:guting_o3 ;
+    sosa:observedProperty tw:O3 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_guting_pm10 a sosa:Observation ;
+    sosa:hasSimpleResult 38.0 ;
+    sosa:madeBySensor tw:guting_pm10 ;
+    sosa:observedProperty tw:PM10 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_guting_pm25 a sosa:Observation ;
+    sosa:hasSimpleResult 29.0 ;
+    sosa:madeBySensor tw:guting_pm25 ;
+    sosa:observedProperty tw:PM25 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_guting_wind_dir a sosa:Observation ;
+    sosa:hasSimpleResult 60.0 ;
+    sosa:madeBySensor tw:guting_wind_dir ;
+    sosa:observedProperty tw:WindDirection ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_guting_wind_speed a sosa:Observation ;
+    sosa:hasSimpleResult 0.3 ;
+    sosa:madeBySensor tw:guting_wind_speed ;
+    sosa:observedProperty tw:WindSpeed ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_shilin_co a sosa:Observation ;
+    sosa:hasSimpleResult 0.72 ;
+    sosa:madeBySensor tw:shilin_co ;
+    sosa:observedProperty tw:CO ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_shilin_no2 a sosa:Observation ;
+    sosa:hasSimpleResult 46.0 ;
+    sosa:madeBySensor tw:shilin_no2 ;
+    sosa:observedProperty tw:NO2 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_shilin_o3 a sosa:Observation ;
+    sosa:hasSimpleResult 11.0 ;
+    sosa:madeBySensor tw:shilin_o3 ;
+    sosa:observedProperty tw:O3 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_shilin_pm10 a sosa:Observation ;
+    sosa:hasSimpleResult 52.0 ;
+    sosa:madeBySensor tw:shilin_pm10 ;
+    sosa:observedProperty tw:PM10 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_shilin_pm25 a sosa:Observation ;
+    sosa:hasSimpleResult 36.0 ;
+    sosa:madeBySensor tw:shilin_pm25 ;
+    sosa:observedProperty tw:PM25 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_shilin_wind_dir a sosa:Observation ;
+    sosa:hasSimpleResult 345.0 ;
+    sosa:madeBySensor tw:shilin_wind_dir ;
+    sosa:observedProperty tw:WindDirection ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_shilin_wind_speed a sosa:Observation ;
+    sosa:hasSimpleResult 0.4 ;
+    sosa:madeBySensor tw:shilin_wind_speed ;
+    sosa:observedProperty tw:WindSpeed ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_songshan_co a sosa:Observation ;
+    sosa:hasSimpleResult 0.72 ;
+    sosa:madeBySensor tw:songshan_co ;
+    sosa:observedProperty tw:CO ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_songshan_no2 a sosa:Observation ;
+    sosa:hasSimpleResult 39.0 ;
+    sosa:madeBySensor tw:songshan_no2 ;
+    sosa:observedProperty tw:NO2 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_songshan_o3 a sosa:Observation ;
+    sosa:hasSimpleResult 7.0 ;
+    sosa:madeBySensor tw:songshan_o3 ;
+    sosa:observedProperty tw:O3 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_songshan_pm10 a sosa:Observation ;
+    sosa:hasSimpleResult 50.0 ;
+    sosa:madeBySensor tw:songshan_pm10 ;
+    sosa:observedProperty tw:PM10 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_songshan_pm25 a sosa:Observation ;
+    sosa:hasSimpleResult 35.0 ;
+    sosa:madeBySensor tw:songshan_pm25 ;
+    sosa:observedProperty tw:PM25 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_songshan_wind_dir a sosa:Observation ;
+    sosa:hasSimpleResult 27.0 ;
+    sosa:madeBySensor tw:songshan_wind_dir ;
+    sosa:observedProperty tw:WindDirection ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_songshan_wind_speed a sosa:Observation ;
+    sosa:hasSimpleResult 0.4 ;
+    sosa:madeBySensor tw:songshan_wind_speed ;
+    sosa:observedProperty tw:WindSpeed ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_wanhua_co a sosa:Observation ;
+    sosa:hasSimpleResult 0.85 ;
+    sosa:madeBySensor tw:wanhua_co ;
+    sosa:observedProperty tw:CO ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_wanhua_no2 a sosa:Observation ;
+    sosa:hasSimpleResult 43.0 ;
+    sosa:madeBySensor tw:wanhua_no2 ;
+    sosa:observedProperty tw:NO2 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_wanhua_o3 a sosa:Observation ;
+    sosa:hasSimpleResult 12.0 ;
+    sosa:madeBySensor tw:wanhua_o3 ;
+    sosa:observedProperty tw:O3 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_wanhua_pm10 a sosa:Observation ;
+    sosa:hasSimpleResult 55.0 ;
+    sosa:madeBySensor tw:wanhua_pm10 ;
+    sosa:observedProperty tw:PM10 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_wanhua_pm25 a sosa:Observation ;
+    sosa:hasSimpleResult 32.0 ;
+    sosa:madeBySensor tw:wanhua_pm25 ;
+    sosa:observedProperty tw:PM25 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_wanhua_wind_dir a sosa:Observation ;
+    sosa:hasSimpleResult 107.0 ;
+    sosa:madeBySensor tw:wanhua_wind_dir ;
+    sosa:observedProperty tw:WindDirection ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_wanhua_wind_speed a sosa:Observation ;
+    sosa:hasSimpleResult 0.3 ;
+    sosa:madeBySensor tw:wanhua_wind_speed ;
+    sosa:observedProperty tw:WindSpeed ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_yangming_co a sosa:Observation ;
+    sosa:hasSimpleResult 0.18 ;
+    sosa:madeBySensor tw:yangming_co ;
+    sosa:observedProperty tw:CO ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_yangming_no2 a sosa:Observation ;
+    sosa:hasSimpleResult 1.0 ;
+    sosa:madeBySensor tw:yangming_no2 ;
+    sosa:observedProperty tw:NO2 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_yangming_o3 a sosa:Observation ;
+    sosa:hasSimpleResult 38.0 ;
+    sosa:madeBySensor tw:yangming_o3 ;
+    sosa:observedProperty tw:O3 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_yangming_pm10 a sosa:Observation ;
+    sosa:hasSimpleResult 6.0 ;
+    sosa:madeBySensor tw:yangming_pm10 ;
+    sosa:observedProperty tw:PM10 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_yangming_pm25 a sosa:Observation ;
+    sosa:hasSimpleResult 3.0 ;
+    sosa:madeBySensor tw:yangming_pm25 ;
+    sosa:observedProperty tw:PM25 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_yangming_wind_dir a sosa:Observation ;
+    sosa:hasSimpleResult 10.0 ;
+    sosa:madeBySensor tw:yangming_wind_dir ;
+    sosa:observedProperty tw:WindDirection ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_yangming_wind_speed a sosa:Observation ;
+    sosa:hasSimpleResult 2.3 ;
+    sosa:madeBySensor tw:yangming_wind_speed ;
+    sosa:observedProperty tw:WindSpeed ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_zhongshan_co a sosa:Observation ;
+    sosa:hasSimpleResult 0.96 ;
+    sosa:madeBySensor tw:zhongshan_co ;
+    sosa:observedProperty tw:CO ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_zhongshan_no2 a sosa:Observation ;
+    sosa:hasSimpleResult 50.0 ;
+    sosa:madeBySensor tw:zhongshan_no2 ;
+    sosa:observedProperty tw:NO2 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_zhongshan_o3 a sosa:Observation ;
+    sosa:hasSimpleResult 13.0 ;
+    sosa:madeBySensor tw:zhongshan_o3 ;
+    sosa:observedProperty tw:O3 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_zhongshan_pm10 a sosa:Observation ;
+    sosa:hasSimpleResult 65.0 ;
+    sosa:madeBySensor tw:zhongshan_pm10 ;
+    sosa:observedProperty tw:PM10 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_zhongshan_pm25 a sosa:Observation ;
+    sosa:hasSimpleResult 39.0 ;
+    sosa:madeBySensor tw:zhongshan_pm25 ;
+    sosa:observedProperty tw:PM25 ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_zhongshan_wind_dir a sosa:Observation ;
+    sosa:hasSimpleResult 151.0 ;
+    sosa:madeBySensor tw:zhongshan_wind_dir ;
+    sosa:observedProperty tw:WindDirection ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:obs_zhongshan_wind_speed a sosa:Observation ;
+    sosa:hasSimpleResult 0.5 ;
+    sosa:madeBySensor tw:zhongshan_wind_speed ;
+    sosa:observedProperty tw:WindSpeed ;
+    sosa:resultTime "2025-02-12T13:00:00+08:00"^^xsd:dateTime .
+
+tw:sensorStatus a owl:DatatypeProperty .
+
+tw:upwindAlert a owl:DatatypeProperty .
+
+tw:upwindOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf tw:neighbourOf .
+
+tw:windDirection a owl:DatatypeProperty .
+
+tw:windSpeed a owl:DatatypeProperty .
+
+tw:BackgroundStation a owl:Class ;
+    rdfs:subClassOf tw:Station .
+
+tw:TrafficStation a owl:Class ;
+    rdfs:subClassOf tw:Station .
+
+tw:Yangming a tw:BackgroundStation ;
+    tw:aqi 35 ;
+    tw:episodeState "Normal" ;
+    tw:level "Good" ;
+    tw:neighbourOf tw:Shilin ;
+    tw:upwindAlert false ;
+    tw:upwindOf tw:Shilin ;
+    tw:windDirection 10.0 ;
+    tw:windSpeed 2.3 ;
+    geo:lat 25.182722 ;
+    geo:long 121.52959 ;
+    sosa:hosts tw:yangming_co,
+        tw:yangming_no2,
+        tw:yangming_o3,
+        tw:yangming_pm10,
+        tw:yangming_pm25,
+        tw:yangming_wind_dir,
+        tw:yangming_wind_speed .
+
+tw:neighbourOf a owl:SymmetricProperty .
+
+tw:datong_co a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:CO .
+
+tw:datong_no2 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:NO2 .
+
+tw:datong_o3 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:O3 .
+
+tw:datong_pm10 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM10 .
+
+tw:datong_pm25 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM25 .
+
+tw:guting_co a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:CO .
+
+tw:guting_no2 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:NO2 .
+
+tw:guting_o3 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:O3 .
+
+tw:guting_pm10 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM10 .
+
+tw:guting_pm25 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM25 .
+
+tw:guting_wind_dir a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:WindDirection .
+
+tw:guting_wind_speed a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:WindSpeed .
+
+tw:shilin_co a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:CO .
+
+tw:shilin_no2 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:NO2 .
+
+tw:shilin_o3 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:O3 .
+
+tw:shilin_pm10 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM10 .
+
+tw:shilin_pm25 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM25 .
+
+tw:shilin_wind_dir a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:WindDirection .
+
+tw:shilin_wind_speed a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:WindSpeed .
+
+tw:songshan_co a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:CO .
+
+tw:songshan_no2 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:NO2 .
+
+tw:songshan_o3 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:O3 .
+
+tw:songshan_pm10 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM10 .
+
+tw:songshan_pm25 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM25 .
+
+tw:songshan_wind_dir a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:WindDirection .
+
+tw:songshan_wind_speed a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:WindSpeed .
+
+tw:wanhua_co a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:CO .
+
+tw:wanhua_no2 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:NO2 .
+
+tw:wanhua_o3 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:O3 .
+
+tw:wanhua_pm10 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM10 .
+
+tw:wanhua_pm25 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM25 .
+
+tw:wanhua_wind_dir a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:WindDirection .
+
+tw:wanhua_wind_speed a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:WindSpeed .
+
+tw:yangming_co a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:CO .
+
+tw:yangming_no2 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:NO2 .
+
+tw:yangming_o3 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:O3 .
+
+tw:yangming_pm10 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM10 .
+
+tw:yangming_pm25 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM25 .
+
+tw:yangming_wind_dir a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:WindDirection .
+
+tw:yangming_wind_speed a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:WindSpeed .
+
+tw:zhongshan_co a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:CO .
+
+tw:zhongshan_no2 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:NO2 .
+
+tw:zhongshan_o3 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:O3 .
+
+tw:zhongshan_pm10 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM10 .
+
+tw:zhongshan_pm25 a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:PM25 .
+
+tw:zhongshan_wind_dir a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:WindDirection .
+
+tw:zhongshan_wind_speed a sosa:Sensor ;
+    tw:sensorStatus "OK" ;
+    sosa:observes tw:WindSpeed .
+
+tw:Songshan a tw:GeneralStation ;
+    tw:aqi 121 ;
+    tw:episodeState "Episode" ;
+    tw:level "Unhealthy for Sensitive Groups" ;
+    tw:mainPollutant tw:PM25 ;
+    tw:neighbourOf tw:Datong,
+        tw:Guting,
+        tw:Zhongshan ;
+    tw:upwindAlert false ;
+    tw:windDirection 27.0 ;
+    tw:windSpeed 0.4 ;
+    geo:lat 25.05 ;
+    geo:long 121.57861 ;
+    sosa:hosts tw:songshan_co,
+        tw:songshan_no2,
+        tw:songshan_o3,
+        tw:songshan_pm10,
+        tw:songshan_pm25,
+        tw:songshan_wind_dir,
+        tw:songshan_wind_speed .
+
+tw:Station a owl:Class ;
+    rdfs:subClassOf sosa:Platform .
+
+tw:Guting a tw:GeneralStation ;
+    tw:aqi 107 ;
+    tw:episodeState "Episode" ;
+    tw:level "Unhealthy for Sensitive Groups" ;
+    tw:mainPollutant tw:PM25 ;
+    tw:neighbourOf tw:Datong,
+        tw:Songshan,
+        tw:Wanhua,
+        tw:Zhongshan ;
+    tw:upwindAlert false ;
+    tw:windDirection 60.0 ;
+    tw:windSpeed 0.3 ;
+    geo:lat 25.020609 ;
+    geo:long 121.52956 ;
+    sosa:hosts tw:guting_co,
+        tw:guting_no2,
+        tw:guting_o3,
+        tw:guting_pm10,
+        tw:guting_pm25,
+        tw:guting_wind_dir,
+        tw:guting_wind_speed .
+
+tw:Wanhua a tw:GeneralStation ;
+    tw:aqi 107 ;
+    tw:episodeState "Episode" ;
+    tw:level "Unhealthy for Sensitive Groups" ;
+    tw:mainPollutant tw:PM25 ;
+    tw:neighbourOf tw:Datong,
+        tw:Guting,
+        tw:Shilin,
+        tw:Zhongshan ;
+    tw:upwindAlert false ;
+    tw:windDirection 107.0 ;
+    tw:windSpeed 0.3 ;
+    geo:lat 25.046503 ;
+    geo:long 121.50797 ;
+    sosa:hosts tw:wanhua_co,
+        tw:wanhua_no2,
+        tw:wanhua_o3,
+        tw:wanhua_pm10,
+        tw:wanhua_pm25,
+        tw:wanhua_wind_dir,
+        tw:wanhua_wind_speed .
+
+tw:Datong a tw:TrafficStation ;
+    tw:aqi 121 ;
+    tw:episodeState "Episode" ;
+    tw:level "Unhealthy for Sensitive Groups" ;
+    tw:mainPollutant tw:PM25 ;
+    tw:neighbourOf tw:Guting,
+        tw:Shilin,
+        tw:Songshan,
+        tw:Wanhua,
+        tw:Zhongshan ;
+    tw:upwindAlert false ;
+    tw:upwindOf tw:Shilin ;
+    geo:lat 25.063314 ;
+    geo:long 121.51342 ;
+    sosa:hosts tw:datong_co,
+        tw:datong_no2,
+        tw:datong_o3,
+        tw:datong_pm10,
+        tw:datong_pm25 .
+
+tw:GeneralStation a owl:Class ;
+    rdfs:subClassOf tw:Station .
+
+tw:Zhongshan a tw:GeneralStation ;
+    tw:aqi 118 ;
+    tw:episodeState "Episode" ;
+    tw:level "Unhealthy for Sensitive Groups" ;
+    tw:mainPollutant tw:PM25 ;
+    tw:neighbourOf tw:Datong,
+        tw:Guting,
+        tw:Shilin,
+        tw:Songshan,
+        tw:Wanhua ;
+    tw:upwindAlert false ;
+    tw:upwindOf tw:Shilin ;
+    tw:windDirection 151.0 ;
+    tw:windSpeed 0.5 ;
+    geo:lat 25.06236 ;
+    geo:long 121.52653 ;
+    sosa:hosts tw:zhongshan_co,
+        tw:zhongshan_no2,
+        tw:zhongshan_o3,
+        tw:zhongshan_pm10,
+        tw:zhongshan_pm25,
+        tw:zhongshan_wind_dir,
+        tw:zhongshan_wind_speed .
+
+tw:Shilin a tw:GeneralStation ;
+    tw:aqi 96 ;
+    tw:episodeState "Normal" ;
+    tw:level "Moderate" ;
+    tw:mainPollutant tw:PM25 ;
+    tw:neighbourOf tw:Datong,
+        tw:Wanhua,
+        tw:Yangming,
+        tw:Zhongshan ;
+    tw:upwindAlert true ;
+    tw:windDirection 345.0 ;
+    tw:windSpeed 0.4 ;
+    geo:lat 25.10334 ;
+    geo:long 121.51666 ;
+    sosa:hosts tw:shilin_co,
+        tw:shilin_no2,
+        tw:shilin_o3,
+        tw:shilin_pm10,
+        tw:shilin_pm25,
+        tw:shilin_wind_dir,
+        tw:shilin_wind_speed .
+
+tw:WindDirection a sosa:ObservableProperty .
+
+tw:WindSpeed a sosa:ObservableProperty .
+
+tw:CO a sosa:ObservableProperty .
+
+tw:NO2 a sosa:ObservableProperty .
+
+tw:O3 a sosa:ObservableProperty .
+
+tw:PM10 a sosa:ObservableProperty .
+
+tw:PM25 a sosa:ObservableProperty .
+

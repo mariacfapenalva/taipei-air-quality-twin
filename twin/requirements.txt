@@ -1,3 +1,4 @@
 pandas
 paho-mqtt>=2.0
 networkx
+rdflib

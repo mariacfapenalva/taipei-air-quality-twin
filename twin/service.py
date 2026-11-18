@@ -14,7 +14,7 @@ from datetime import datetime, timedelta
 
 import pandas as pd
 import paho.mqtt.client as mqtt
-
+from rdf_export import to_rdf
 from state import TwinState
 
 # ---------------- Settings ----------------
@@ -72,6 +72,7 @@ def on_message(client, userdata, msg):
         events = twin.clock_tick(timestamp)
         if twin.now is not None:
             client.publish("taipei/twin/state", json.dumps(twin.snapshot()), qos=1, retain=True)
+            client.publish("taipei/twin/rdf", to_rdf(twin).serialize(format="turtle"), qos=1, retain=True)
             in_episode = [st for st in twin.stations if twin.graph.nodes[st]["episode"] == "Episode"]
             print(f"{twin.now:%Y-%m-%d %H:%M}  episodes: {', '.join(in_episode) or '-'}")
         publish_events(client, events)
