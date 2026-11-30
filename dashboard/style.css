@@ -1,0 +1,474 @@
+/* ---------- Colours ---------- */
+:root {
+  /* Taipei City Government colours */
+  --navy: #334773;
+  --sky: #6DB7E0;
+  --sky-light: #E6F2FA;
+  --page: #EEF1F5;
+  --white: #FFFFFF;
+  --text: #1C2633;
+  --muted: #5E6A7A;
+  --line: #DCE2EA;
+
+  /* Official MOENV AQI colours, slightly softened for screens */
+  --good: #3FAE49;
+  --moderate: #F2C230;
+  --usg: #F28C28;
+  --unhealthy: #E03131;
+  --very-unhealthy: #8F3F97;
+  --hazardous: #7E0023;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  background: var(--page);
+  color: var(--text);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 28px;
+  background: var(--navy);
+  color: var(--white);
+  border-bottom: 5px solid var(--sky);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 0.3px;
+}
+
+.topbar p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #C9DDF0;
+}
+
+.clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.clock-label {
+  font-size: 12px;
+  color: #C9DDF0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.clock-value {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.status {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  background: #7C8798;
+}
+
+.status.online {
+  background: var(--good);
+}
+
+main {
+  padding: 20px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ---------- The four big numbers ---------- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.kpi {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--navy);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi-label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.kpi-value {
+  font-size: 34px;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.kpi-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--sky-light);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--navy);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.accent {
+  color: var(--sky);
+}
+
+/* ---------- Map ---------- */
+#map {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--sky-light);
+}
+
+.district {
+  fill: var(--white);
+  stroke: #B9C6D6;
+  stroke-width: 1;
+}
+
+.district.outside {
+  fill: #DDE5EE;
+  stroke: #C9D3DF;
+}
+
+.district-name {
+  font-size: 11px;
+  fill: #8C9AAD;
+  text-anchor: middle;
+}
+
+.station {
+  cursor: pointer;
+}
+
+.station circle.dot {
+  stroke: var(--white);
+  stroke-width: 3;
+}
+
+.station.selected circle.dot {
+  stroke: var(--navy);
+  stroke-width: 4;
+}
+
+.station text.aqi {
+  font-size: 14px;
+  font-weight: bold;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.station text.name {
+  font-size: 13px;
+  font-weight: bold;
+  fill: var(--navy);
+  paint-order: stroke;
+  stroke: var(--white);
+  stroke-width: 4px;
+}
+
+.station .ring {
+  fill: none;
+  stroke: var(--unhealthy);
+  stroke-width: 3;
+  stroke-dasharray: 5 3;
+}
+
+.leader {
+  stroke: var(--navy);
+  stroke-width: 1.5;
+}
+
+.real {
+  fill: var(--navy);
+}
+
+.upwind {
+  stroke: var(--navy);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  opacity: 0.6;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+}
+
+.legend .legend-ring {
+  width: 16px;
+  height: 16px;
+  border: 3px dashed var(--unhealthy);
+  border-radius: 50%;
+}
+
+.legend .legend-line {
+  width: 22px;
+  height: 0;
+  border-top: 2px dashed var(--navy);
+}
+
+/* ---------- Station table ---------- */
+.stations {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stations th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.stations td {
+  padding: 11px 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.stations tbody tr {
+  cursor: pointer;
+}
+
+.stations tbody tr:hover {
+  background: var(--sky-light);
+}
+
+.stations tr.selected {
+  background: var(--sky-light);
+  box-shadow: inset 4px 0 0 var(--navy);
+}
+
+.chip {
+  display: inline-block;
+  min-width: 46px;
+  text-align: center;
+  padding: 5px 8px;
+  font-weight: bold;
+}
+
+.fc-high {
+  color: var(--unhealthy);
+  font-weight: bold;
+}
+
+.fc-ok {
+  font-weight: bold;
+}
+
+.arrow {
+  color: var(--muted);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 6px;
+  margin: 1px 2px 1px 0;
+  text-transform: uppercase;
+}
+
+.tag.episode {
+  background: #FDE2E2;
+  color: #A61E1E;
+}
+
+.tag.warning {
+  background: #FFE8D1;
+  color: #9A4A0B;
+}
+
+.tag.upwind {
+  background: var(--sky-light);
+  color: var(--navy);
+}
+
+.tag.sensor {
+  background: #EADCF0;
+  color: #6A2C73;
+}
+
+.none {
+  color: #A3AEBC;
+}
+
+/* ---------- Health advice ---------- */
+.advice {
+  margin-top: auto;
+  background: var(--sky-light);
+  border-left: 6px solid var(--sky);
+  padding: 14px 18px;
+}
+
+.advice-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.advice strong {
+  font-size: 18px;
+  color: var(--navy);
+}
+
+.advice p {
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+
+/* ---------- Chart ---------- */
+.chart-box {
+  position: relative;
+  height: 280px;
+}
+
+/* ---------- Events ---------- */
+.events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.events li {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 10px;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.events .when {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.events .what {
+  border-left: 4px solid var(--sky);
+  padding-left: 10px;
+}
+
+.events .what.bad {
+  border-color: var(--unhealthy);
+}
+
+.events .what.good {
+  border-color: var(--good);
+}
+
+.events .what.sensor {
+  border-color: #9AA5B5;
+}
+
+.events strong {
+  color: var(--navy);
+}
+
+/* ---------- Smaller windows (must stay last) ---------- */
+@media (max-width: 1100px) {
+  .kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,11 +1,14 @@
 services:
+  # The MQTT broker. Port 1883 for the replay and the twin, 9001 for the dashboard (WebSockets)
   mosquitto:
     image: eclipse-mosquitto:2
     ports:
       - "1883:1883"
+      - "9001:9001"
     volumes:
       - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
 
+  # The replay: plays the 47 sensors from the historical data
   replay:
     build: ./replay
     depends_on:
@@ -19,6 +22,7 @@ services:
       REPLAY_END: ${REPLAY_END:-2025-04-30 23:00}
       REPLAY_SPEED: ${REPLAY_SPEED:-3600}
 
+  # The digital twin: knowledge graph, state machines, forecast, fidelity
   twin:
     build: ./twin
     depends_on:
@@ -30,3 +34,11 @@ services:
       REPLAY_START: ${REPLAY_START:-2025-02-01 00:00}
       MODEL_FILE: model/pm25_model.joblib
       INFO_FILE: model/model_info.json
+
+  # The dashboard: a web server for the page, open http://localhost:8080
+  dashboard:
+    build: ./dashboard
+    depends_on:
+      - mosquitto
+    ports:
+      - "8080:80"

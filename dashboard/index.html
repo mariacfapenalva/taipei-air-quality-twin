@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Taipei Air Quality Twin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">北</div>
+      <div>
+        <h1>Taipei Air Quality Twin</h1>
+        <p>Digital shadow of 7 MOENV monitoring stations</p>
+      </div>
+    </div>
+    <div class="clock">
+      <span class="clock-label">Twin time</span>
+      <span id="time" class="clock-value">Waiting...</span>
+    </div>
+    <span id="connection" class="status">Connecting</span>
+  </header>
+
+  <main>
+    <!-- Row 1: the four big numbers -->
+    <section class="kpis">
+      <div class="kpi" id="kpi-worst">
+        <span class="kpi-label">Highest AQI now</span>
+        <span class="kpi-value" id="worst-aqi">-</span>
+        <span class="kpi-note" id="worst-note">-</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Stations in a pollution episode</span>
+        <span class="kpi-value" id="episodes">-</span>
+        <span class="kpi-note">AQI above 100 for 3 hours or more</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">PM2.5 warnings, next 3 hours</span>
+        <span class="kpi-value" id="warnings">-</span>
+        <span class="kpi-note">Forecast above 30.4 µg/m³</span>
+      </div>
+      <div class="kpi" id="kpi-model">
+        <span class="kpi-label">Forecast model</span>
+        <span class="kpi-value" id="model-state">-</span>
+        <span class="kpi-note" id="model-note">-</span>
+      </div>
+    </section>
+
+    <!-- Row 2: map and station table -->
+    <section class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Where is the air bad right now?</h2>
+          <span class="hint">AQI per station</span>
+        </div>
+        <svg id="map" viewBox="0 0 600 560"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Which stations need attention?</h2>
+          <span class="hint">Worst first</span>
+        </div>
+        <table class="stations">
+          <thead>
+            <tr>
+              <th>Station</th>
+              <th>AQI</th>
+              <th>Level</th>
+              <th>PM2.5 in 3 h</th>
+              <th>Alerts</th>
+            </tr>
+          </thead>
+          <tbody id="station-rows"></tbody>
+        </table>
+        <div id="advice" class="advice">
+          <span class="advice-label">Health advice</span>
+          <strong id="advice-title">-</strong>
+          <p id="advice-text">-</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 3: forecast chart and events -->
+    <section class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Does the forecast match reality? <span id="chart-station" class="accent"></span></h2>
+          <span class="hint">Click a station on the map or in the table</span>
+        </div>
+        <div class="chart-box"><canvas id="chart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>What happened?</h2>
+          <span class="hint">Latest events from the twin</span>
+        </div>
+        <ul id="events" class="events"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="vendor/mqtt.min.js"></script>
+  <script src="vendor/chart.umd.js"></script>
+  <script src="data/districts.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
