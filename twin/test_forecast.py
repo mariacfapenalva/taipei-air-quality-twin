@@ -1,8 +1,3 @@
-"""
-The real test of Step 4: run the twin with the forecaster over the whole replay
-period (February to April 2025), which the model has never seen, and compare
-every forecast with the PM2.5 value that really arrived 3 hours later.
-"""
 import collections
 
 import numpy as np
@@ -34,7 +29,6 @@ for T in pd.date_range(START - WARMUP, END + pd.Timedelta(hours=1), freq="h"):
     for e in events:
         counts[e["type"]] += 1
 
-# Compare each forecast with what really happened, and with persistence ("same as now")
 pm25 = data[data["sensor"] == "pm25"].set_index(["station", "timestamp"])["value"]
 rows = []
 for (station, target_time), forecast in twin.forecasts.items():

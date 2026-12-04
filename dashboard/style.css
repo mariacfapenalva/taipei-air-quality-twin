@@ -1,6 +1,4 @@
-/* ---------- Colours ---------- */
 :root {
-  /* Taipei City Government colours */
   --navy: #334773;
   --sky: #6DB7E0;
   --sky-light: #E6F2FA;
@@ -10,7 +8,6 @@
   --muted: #5E6A7A;
   --line: #DCE2EA;
 
-  /* Official MOENV AQI colours, slightly softened for screens */
   --good: #3FAE49;
   --moderate: #F2C230;
   --usg: #F28C28;
@@ -31,7 +28,6 @@ body {
   color: var(--text);
 }
 
-/* ---------- Top bar ---------- */
 .topbar {
   display: flex;
   align-items: center;
@@ -108,7 +104,6 @@ main {
   gap: 18px;
 }
 
-/* ---------- The four big numbers ---------- */
 .kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -144,7 +139,6 @@ main {
   color: var(--muted);
 }
 
-/* ---------- Cards ---------- */
 .grid {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -183,7 +177,6 @@ main {
   color: var(--sky);
 }
 
-/* ---------- Map ---------- */
 #map {
   width: 100%;
   height: auto;
@@ -295,7 +288,6 @@ main {
   border-top: 2px dashed var(--navy);
 }
 
-/* ---------- Station table ---------- */
 .stations {
   width: 100%;
   border-collapse: collapse;
@@ -384,7 +376,6 @@ main {
   color: #A3AEBC;
 }
 
-/* ---------- Health advice ---------- */
 .advice {
   margin-top: auto;
   background: var(--sky-light);
@@ -412,13 +403,11 @@ main {
   line-height: 1.45;
 }
 
-/* ---------- Chart ---------- */
 .chart-box {
   position: relative;
   height: 280px;
 }
 
-/* ---------- Events ---------- */
 .events {
   list-style: none;
   margin: 0;
@@ -462,7 +451,6 @@ main {
   color: var(--navy);
 }
 
-/* ---------- Smaller windows (must stay last) ---------- */
 @media (max-width: 1100px) {
   .kpis {
     grid-template-columns: repeat(2, 1fr);

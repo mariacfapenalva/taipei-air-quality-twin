@@ -1,30 +1,18 @@
-"""
-The live state of the digital twin.
-
-It combines the two parts of our representation model (Lecture 4):
-- the knowledge graph (structure), from knowledge_graph.py
-- the state-transition system (behaviour): the facts that are true now, changed
-  by actions (reading, clockTick), and three finite state machines:
-    * air quality level per station
-    * episode per station (Normal / Episode)
-    * status per sensor (OK / Silent)
-"""
 import math
 from datetime import timedelta
 
 from aqi import compute_aqi, indicators_from_history
 from knowledge_graph import build_graph
 
-HISTORY_HOURS = 30          # how many hours of history we keep per sensor (the forecast needs 25)
-SILENT_AFTER_HOURS = 2      # a sensor is Silent after this many hours without a reading
-EPISODE_HOURS = 3           # hours in a row needed to start or end an episode
-EPISODE_AQI = 100           # an episode means AQI above this value (worse than Moderate)
-CALM_WIND = 0.5             # m/s, below this the wind direction is not used
-UPWIND_ANGLE = 45           # degrees, how well the wind must point from A to B
+HISTORY_HOURS = 30
+SILENT_AFTER_HOURS = 2
+EPISODE_HOURS = 3
+EPISODE_AQI = 100
+CALM_WIND = 0.5
+UPWIND_ANGLE = 45
 
 
 def bearing(lat1, lon1, lat2, lon2):
-    """Compass direction (0 = north, 90 = east) from point 1 to point 2."""
     lat1, lon1, lat2, lon2 = map(math.radians, [lat1, lon1, lat2, lon2])
     x = math.sin(lon2 - lon1) * math.cos(lat2)
     y = math.cos(lat1) * math.sin(lat2) - math.sin(lat1) * math.cos(lat2) * math.cos(lon2 - lon1)
@@ -40,14 +28,13 @@ class TwinState:
         self.graph = build_graph()
         self.stations = [n for n, d in self.graph.nodes(data=True) if d.get("kind") == "station"]
         self.sensors = [n for n, d in self.graph.nodes(data=True) if d.get("kind") == "sensor"]
-        self.now = None            # the last complete hour the state describes
-        self.current_hour = None   # the hour whose readings are arriving now
-        self.history = {s: {} for s in self.sensors}   # sensor -> {hour: value}
-        self.events = []           # everything that happened, newest last
-        self.forecasts = {}        # (station, time) -> forecast PM2.5, from Step 4
-        self.fidelity = {}         # how good the forecasts are, from Step 4 part 3
+        self.now = None
+        self.current_hour = None
+        self.history = {s: {} for s in self.sensors}
+        self.events = []
+        self.forecasts = {}
+        self.fidelity = {}
 
-        # Initial values of the state (the "initial situation")
         for s in self.sensors:
             self.graph.nodes[s].update(value=None, time=None, status="OK")
         for st in self.stations:
@@ -59,15 +46,13 @@ class TwinState:
                 mae_model_72h=None, mae_persistence_72h=None, anomaly=False,
             )
 
-    # ------------------------------------------------------------------ helpers
     def station_of(self, sensor_id):
         return next(iter(self.graph.predecessors(sensor_id)))
 
     def sensor_kind(self, sensor_id):
-        return sensor_id.split("_", 1)[1]      # "shilin_pm25" -> "pm25"
+        return sensor_id.split("_", 1)[1]
 
     def recent_values(self, sensor_id, hours):
-        """The values of the last `hours` hours up to self.now (None if missing)."""
         h = self.history.get(sensor_id, {})
         return [h.get(self.now - timedelta(hours=i)) for i in range(hours - 1, -1, -1)]
 
@@ -76,16 +61,13 @@ class TwinState:
         self.events.append(event)
         return event
 
-    # ------------------------------------------------------------------ actions
     def reading(self, sensor_id, value, timestamp):
-        """Action reading(sensor, value, time): a new sensor reading arrives."""
         if sensor_id not in self.history:
             return []
         self.history[sensor_id][timestamp] = value
         node = self.graph.nodes[sensor_id]
         node.update(value=value, time=timestamp.isoformat())
         events = []
-        # Sensor FSM: Silent -> OK when a reading arrives
         if node["status"] == "Silent":
             node["status"] = "OK"
             self.now = self.now or timestamp
@@ -93,10 +75,6 @@ class TwinState:
         return events
 
     def clock_tick(self, timestamp):
-        """
-        Action clockTick(time): a new hour starts. All readings of the previous
-        hour have arrived, so we update the derived state for that hour.
-        """
         events = []
         if self.current_hour is not None and timestamp > self.current_hour:
             self.now = self.current_hour
@@ -107,9 +85,7 @@ class TwinState:
         self.current_hour = timestamp
         return events
 
-    # ------------------------------------------------------------------ updates
     def _update_sensor_status(self):
-        """Sensor FSM: OK -> Silent after SILENT_AFTER_HOURS without a reading."""
         events = []
         for s in self.sensors:
             node = self.graph.nodes[s]
@@ -128,18 +104,15 @@ class TwinState:
             sensor = {self.sensor_kind(s): s for s in self.graph.successors(st)
                       if self.graph.nodes[s].get("kind") == "sensor"}
 
-            # Air quality: official AQI from the last 12 hours
             history = {k: self.recent_values(sensor[k], 12)
                        for k in ["pm25", "pm10", "o3", "co", "no2"] if k in sensor}
             aqi, level, main, _ = compute_aqi(indicators_from_history(history))
 
-            # Level FSM: an event every time the level changes
             if level is not None and node["level"] is not None and level != node["level"]:
                 events.append(self.add_event("level_change", st, f"{node['level']} -> {level} (AQI {aqi})"))
             if aqi is not None:
                 node.update(aqi=aqi, level=level, main_pollutant=main)
 
-            # Episode FSM: Normal <-> Episode after EPISODE_HOURS hours in a row
             if aqi is not None:
                 if aqi > EPISODE_AQI:
                     node["hours_above"] += 1
@@ -154,14 +127,12 @@ class TwinState:
                     node["episode"] = "Normal"
                     events.append(self.add_event("episode_end", st, f"AQI at or below {EPISODE_AQI} for {EPISODE_HOURS} hours"))
 
-            # Wind of this hour
             if "wind_speed" in sensor:
                 node["wind_speed"] = self.history[sensor["wind_speed"]].get(self.now)
                 node["wind_dir"] = self.history[sensor["wind_dir"]].get(self.now)
         return events
 
     def _wind_of(self, station):
-        """Wind of a station. Datong has no wind sensor, so it uses its nearest neighbour."""
         node = self.graph.nodes[station]
         if node["wind_dir"] is not None:
             return node["wind_speed"], node["wind_dir"]
@@ -174,12 +145,7 @@ class TwinState:
         return None, None
 
     def _update_wind_relations(self):
-        """
-        upwindOf(A, B) is true when the wind at A blows from A towards its neighbour B.
-        The wind direction is where the wind comes FROM, so it blows towards wind_dir + 180.
-        """
         events = []
-        # Remove last hour's upwindOf facts (effects-), then add the new ones (effects+)
         old = [(a, b) for a, b, rel in self.graph.edges(keys=True) if rel == "upwindOf"]
         for a, b in old:
             self.graph.remove_edge(a, b, key="upwindOf")
@@ -195,7 +161,6 @@ class TwinState:
                                                        nb["latitude"], nb["longitude"])) <= UPWIND_ANGLE:
                 self.graph.add_edge(a, b, key="upwindOf", relation="upwindOf")
 
-        # Early warning: a station gets an alert when a station upwind of it is above Moderate
         for st in self.stations:
             node = self.graph.nodes[st]
             sources = [a for a, _, rel in self.graph.in_edges(st, keys=True)
@@ -212,9 +177,7 @@ class TwinState:
             for t in [t for t in self.history[s] if t <= limit]:
                 del self.history[s][t]
 
-    # ------------------------------------------------------------------ output
     def snapshot(self):
-        """The current state as a plain dictionary (to publish as JSON)."""
         g = self.graph
         return {
             "time": self.now.isoformat() if self.now else None,

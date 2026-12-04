@@ -1,7 +1,3 @@
-"""
-Test the twin state without MQTT: feed it the February to April 2025 data
-hour by hour, exactly as the replay would, and count what happens.
-"""
 import collections
 
 import pandas as pd
@@ -19,7 +15,6 @@ twin = TwinState()
 counts = collections.Counter()
 all_events = []
 
-# One extra hour at the end, so the last hour is also processed
 for T in pd.date_range(START, END + pd.Timedelta(hours=1), freq="h"):
     events = twin.clock_tick(T.to_pydatetime())
     group = readings_per_hour.get(T)

@@ -1,11 +1,3 @@
-"""
-Export the twin state as an RDF knowledge graph, using standard ontologies:
-- SOSA (W3C Sensor, Observation, Sample, and Actuator ontology) for stations,
-  sensors, observed properties and observations
-- WGS84 Geo for the station locations
-- our own small vocabulary (tw:) for what SOSA does not cover:
-  station types, neighbours, wind relations, AQI and the state machines
-"""
 from rdflib import RDF, RDFS, OWL, XSD, Graph, Literal, Namespace
 
 SOSA = Namespace("http://www.w3.org/ns/sosa/")
@@ -16,9 +8,8 @@ STATION_CLASS = {"GeneralStation", "TrafficStation", "BackgroundStation"}
 
 
 def ontology(g):
-    """The schema (TBox): our classes and properties, linked to SOSA."""
     g.add((TW.Station, RDF.type, OWL.Class))
-    g.add((TW.Station, RDFS.subClassOf, SOSA.Platform))      # a station is a platform that hosts sensors
+    g.add((TW.Station, RDFS.subClassOf, SOSA.Platform))
     for c in STATION_CLASS:
         g.add((TW[c], RDF.type, OWL.Class))
         g.add((TW[c], RDFS.subClassOf, TW.Station))
@@ -33,7 +24,6 @@ def ontology(g):
 
 
 def to_rdf(twin):
-    """Turn the current twin state into an RDF graph."""
     g = Graph()
     g.bind("sosa", SOSA)
     g.bind("geo", GEO, override=True, replace=True)
@@ -42,12 +32,10 @@ def to_rdf(twin):
     ontology(g)
     kg = twin.graph
 
-    # Observable properties (PM2.5, O3, ...)
     for node, d in kg.nodes(data=True):
         if d.get("kind") == "property":
             g.add((TW[node.replace(".", "")], RDF.type, SOSA.ObservableProperty))
 
-    # Stations: class, location and derived state
     for st in twin.stations:
         d = kg.nodes[st]
         s = TW[st]
@@ -69,7 +57,6 @@ def to_rdf(twin):
             g.add((s, TW.windSpeed, Literal(d["wind_speed"], datatype=XSD.decimal)))
             g.add((s, TW.windDirection, Literal(d["wind_dir"], datatype=XSD.decimal)))
 
-    # Relations between stations and sensors
     for a, b, rel in kg.edges(keys=True):
         if rel == "hasSensor":
             g.add((TW[a], SOSA.hosts, TW[b]))
@@ -78,7 +65,6 @@ def to_rdf(twin):
         elif rel == "upwindOf":
             g.add((TW[a], TW.upwindOf, TW[b]))
 
-    # Sensors: what they observe, their status and their latest observation
     for s in twin.sensors:
         d = kg.nodes[s]
         sensor = TW[s]
@@ -96,7 +82,6 @@ def to_rdf(twin):
     return g
 
 
-# Example questions to the knowledge graph, in SPARQL
 QUERY_EPISODES = """
 SELECT ?station ?aqi ?pollutant WHERE {
     ?station a/rdfs:subClassOf* tw:Station ;

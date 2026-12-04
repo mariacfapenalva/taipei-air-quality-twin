@@ -1,7 +1,3 @@
-"""
-Run the twin up to 12 February 2025 at 13:00 (in the middle of the first pollution
-episode), export its state as RDF, save it, and ask it two questions in SPARQL.
-"""
 import pandas as pd
 
 from rdf_export import QUERY_DOWNWIND, QUERY_EPISODES, to_rdf

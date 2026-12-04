@@ -10,8 +10,8 @@ A digital twin of air quality in Taipei City, built on hourly data from the 7 MO
 | 2 | Historical replay over MQTT | Done |
 | 3 | Representation model (knowledge graph and state machines) | Done |
 | 4 | Machine learning (PM2.5 forecast, fidelity and drift) | Done |
-| 5 | Dashboard | In progress, not in the repository yet |
-| 6 | Docker packaging | Partly done (broker, replay and twin already run in Docker) |
+| 5 | Dashboard | Done |
+| 6 | Docker packaging | Done (four containers, one command) |
 
 ## How it fits together
 
@@ -29,7 +29,10 @@ MOENV CSV files  →  prepare_data.py  →  readings.csv.gz
              knowledge graph + state machines + ML forecast + drift check
                                               │  publishes state, events and RDF
                                               ▼
-                                     dashboard (Step 5)
+                              dashboard (Docker container, nginx)
+                                              │  MQTT over WebSockets
+                                              ▼
+                                           browser
 ```
 
 ## How to run
@@ -42,7 +45,9 @@ cd taipei-air-quality-twin
 docker compose up --build
 ```
 
-This starts three containers. The broker, the replay (1 February to 30 April 2025, one hour of data per second) and the twin.
+This starts four containers. The broker, the replay (1 February to 30 April 2025, one hour of data per second), the twin and the dashboard.
+
+**Open the dashboard at <http://localhost:8080>.** It updates once per twin hour (once per second at the default speed). The replay starts about 10 seconds after the containers, so the page shows "Waiting..." for a moment.
 
 To watch what the twin publishes, open a second terminal in the same folder and run
 
@@ -110,9 +115,11 @@ The twin's model follows Lecture 4. It has two parts, a structure (a knowledge g
 - `reading(sensor, value, time)` when a new reading arrives.
 - `clockTick(time)` when a new hour starts. Then the twin updates everything for the hour that just ended.
 
-**Air Quality Index** (`twin/aqi.py`). Every hour the twin computes the official Taiwanese AQI for each station, using the MOENV rules in force since January 2025 (moving averages of 4, 8 and 12 hours and the official breakpoint table). We checked it against the AQI that MOENV itself published, and it matched at 84 of 84 stations in Taiwan (`twin/test_aqi.py`).
+**Air Quality Index** (`twin/aqi.py`). Every hour the twin computes the official Taiwanese AQI for each station, using the MOENV rules in force since January 2025 (moving averages of 4, 8 and 12 hours and the official breakpoint table). We checked the breakpoint table against MOENV. Given the moving averages that MOENV published for 84 stations in Taiwan (one snapshot, 16 November 2026 at 22:00), it gives the same AQI at all 84 (`twin/test_aqi.py`). The snapshot only contains Good and Moderate stations (highest AQI 71), and it does not test our own moving averages.
 
-**Three state machines**
+**State machines**
+
+The twin has five state machines. The three below are part of the representation model, and two more (model drift and station anomaly) are described in Step 4.
 
 | Machine | States | Rule |
 |---|---|---|
@@ -145,16 +152,53 @@ The twin's model follows Lecture 4. It has two parts, a structure (a knowledge g
 
 "Polluted" means PM2.5 above 30.4 µg/m³ (worse than Moderate). Polluted hours are rare, so a normal model learns to ignore them. Giving them four times more weight makes the model a little worse on clean hours but much better at the hours that matter for warnings. That is why we chose the weighted model. It was then trained again on all data up to January 2025 and saved in `twin/model/`.
 
-**In the twin** (`twin/forecaster.py`). Every hour the twin makes a forecast for every station and stores it in the knowledge graph. If the forecast is above 30.4 while the station is still fine, it raises a `forecast_warning` event.
+**In the twin** (`twin/forecaster.py`). Every hour the twin makes a forecast for every station and stores it in the knowledge graph. If the forecast is above 30.4 µg/m³ while the station's AQI is still 100 or lower (Good or Moderate), it raises a `forecast_warning` event.
+
+**Result on the replay** (`python twin/test_forecast.py`, February to April 2025, never seen in training).
+
+| | Average error | Error on polluted hours | Polluted hours warned | Warnings correct |
+|---|---|---|---|---|
+| Persistence | 4.49 | 8.55 | 52% | 51% |
+| Our model | 4.03 | 7.94 | 51% | 56% |
+
+The model has a lower error, and its warnings are more often right, but it does not warn more polluted hours than persistence.
 
 ### Fidelity and drift
 
-**What we did.** `twin/fidelity.py` checks every hour how good the forecasts made 3 hours earlier were, compared with the real value and with persistence. It keeps a 3-day average error per station and runs a fourth state machine.
+**What we did.** `twin/fidelity.py` checks every hour how good the forecasts made 3 hours earlier were, compared with the real value and with persistence. It keeps a 3-day average error per station and runs two more state machines, so the twin has five in total.
 
 - **Model drift (OK ↔ Drift).** If the error is more than 1.5 times the error of the check period at 5 or more of the 7 stations, the whole city behaves differently from the training data, and the twin advises retraining.
 - **Station anomaly (OK ↔ Anomaly).** If only one station has an error more than twice the check error and more than twice the error of the other stations, the problem is probably that station's sensor, not the model. Such a station is left out of the drift decision.
 
-**Why.** A twin must know when it no longer matches reality. Separating a city-wide change (drift) from one broken sensor (anomaly) tells the user what to do, retrain the model or check the sensor. You can test this by running `python twin/test_fidelity.py broken`, which adds 25 µg/m³ to Shilin's PM2.5 from 1 March. The twin flags Shilin as an anomaly and does not report drift.
+**Why.** A twin must know when it no longer matches reality. Separating a city-wide change (drift) from one broken sensor (anomaly) tells the user what to do, retrain the model or check the sensor. You can test this by running `python twin/test_fidelity.py broken`, which adds 25 µg/m³ to Shilin's PM2.5 from 1 March. The twin flags Shilin as an anomaly on 2 March at 10:00 (about 1.5 days later) and keeps it flagged until the end. Shilin is left out of the drift decision, but its wrong values still enter the city-average feature, so the run shows two extra drift periods (4 to 5 March and 20 to 22 April).
+
+## Step 5. Dashboard
+
+**What we did.** `dashboard/` is a single web page (`index.html`, `app.js`, `style.css`), served by nginx on port 8080. It subscribes to `taipei/twin/state` over MQTT on WebSockets (port 9001), so it needs no backend of its own, and redraws every part each time the twin publishes.
+
+| Part | User and question |
+|---|---|
+| Summary numbers | Official, how is the city doing now? Data scientist, can we trust the forecast? |
+| Map of Taipei | Official, where is the air bad, and where is it moving (upwind arrows, episode rings)? |
+| Station table, worst first | Official, which stations need attention? Technician, is a sensor silent? |
+| Health advice | Sensitive groups, is it safe to go outside? |
+| Forecast chart | Data scientist, how good was the forecast made 3 hours earlier? Click a station to change it. |
+| Event list | All users, what happened, and when? |
+
+The station colours are the official MOENV AQI colours, and every alert also has a word, so no meaning rests on colour alone. The forecast chart only shows the hours received since the page was opened.
+
+## Step 6. Docker
+
+`docker-compose.yml` runs four containers around one Mosquitto broker.
+
+| Container | What it does | Ports |
+|---|---|---|
+| `mosquitto` | MQTT broker | 1883 (MQTT), 9001 (WebSockets) |
+| `replay` | Publishes the readings, one topic per sensor, and the hourly clock | |
+| `twin` | Knowledge graph, state machines, forecast, fidelity. Publishes state, events and RDF | |
+| `dashboard` | nginx serving the dashboard page | 8080 |
+
+The period and speed are set with `REPLAY_START`, `REPLAY_END` and `REPLAY_SPEED` (see How to run).
 
 ## What the twin publishes
 
@@ -192,5 +236,6 @@ twin/train_model.py         Step 4, trains and compares the models
 twin/forecaster.py          Step 4, forecast inside the twin
 twin/fidelity.py            Step 4, fidelity, drift and anomalies
 twin/service.py             Runs the twin, connects it to MQTT
-docker-compose.yml          Runs the broker, the replay and the twin
+dashboard/                  Step 5, the dashboard (index.html, app.js, style.css)
+docker-compose.yml          Step 6, runs the broker, the replay, the twin and the dashboard
 ```

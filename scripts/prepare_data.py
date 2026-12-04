@@ -35,7 +35,7 @@ df = df[df["itemengname"].isin(VARIABLES)]
 print("Rows after keeping our variables:", len(df))
 
 
-df["monitordate"] = df["monitordate"].str.strip()   # removes the extra space after each date
+df["monitordate"] = df["monitordate"].str.strip()
 before = len(df)
 df = df.drop_duplicates(subset=["siteid", "itemengname", "monitordate"] + HOUR_COLUMNS)
 print("Duplicates removed:", before - len(df))
@@ -45,14 +45,11 @@ print("Rows left:", len(df))
 print(df.groupby(["siteid", "itemengname"]).size().unstack(fill_value=0))
 
 
-
-
-
 long = df.melt(
-    id_vars=["siteid", "itemengname", "itemunit", "monitordate"],  
-    value_vars=HOUR_COLUMNS,                                         
-    var_name="hour",                                                 
-    value_name="value",                                              
+    id_vars=["siteid", "itemengname", "itemunit", "monitordate"],
+    value_vars=HOUR_COLUMNS,
+    var_name="hour",
+    value_name="value",
 )
 print("Rows after melting:", len(long))
 
@@ -66,7 +63,6 @@ long["timestamp"] = pd.to_datetime(long["monitordate"]) + pd.to_timedelta(long["
 long = long.sort_values(["timestamp", "siteid", "itemengname"])
 
 print(long[["timestamp", "siteid", "itemengname", "itemunit", "value"]].head(8))
-
 
 
 long["value"] = pd.to_numeric(long["value"], errors="coerce")
@@ -103,7 +99,6 @@ os.makedirs("data/processed", exist_ok=True)
 
 clean.to_csv("data/processed/readings.csv.gz", index=False)
 print("Saved data/processed/readings.csv.gz")
-
 
 
 STATION_TYPES = {

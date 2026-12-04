@@ -1,19 +1,3 @@
-"""
-Fidelity and drift (Step 4, part 3).
-
-Every hour the twin compares the forecast it made 3 hours ago with the PM2.5 value
-that has just arrived, and with persistence ("same as now"). From these errors it
-keeps a 3-day (72-hour) average per station, and runs one more state machine:
-
-    model state:   OK  <->  Drift
-      Drift  = the error is more than 1.5x the error of the check period
-               at 5 or more of the 7 stations (a city-wide change)
-      OK     = again at 2 or fewer stations
-    station anomaly (per station):  OK  <->  Anomaly
-      one station's error is more than 2x the check error AND more than 2x the
-      typical (median) error of the other stations -> probably a sensor problem,
-      not drift, because the other stations do not show it
-"""
 import json
 from collections import deque
 from datetime import timedelta
@@ -21,12 +5,12 @@ from datetime import timedelta
 from features import HORIZON
 
 INFO_FILE = "twin/model/model_info.json"
-WINDOW = 72              # hours in the moving average of the error (3 days)
-MIN_HOURS = 24           # we need at least one day of errors before judging
-DRIFT_FACTOR = 1.5       # error this many times the check error counts as "too high"
-DRIFT_STATIONS = 5       # drift when this many stations are too high at the same time
-DRIFT_END_STATIONS = 2   # drift ends when this many or fewer are too high
-ANOMALY_FACTOR = 2.0     # anomaly: this many times the check error AND the other stations' error
+WINDOW = 72
+MIN_HOURS = 24
+DRIFT_FACTOR = 1.5
+DRIFT_STATIONS = 5
+DRIFT_END_STATIONS = 2
+ANOMALY_FACTOR = 2.0
 
 
 def median(values):
@@ -44,12 +28,11 @@ class FidelityMonitor:
         with open(info_file) as f:
             info = json.load(f)
         self.reference = info["check_results"]["gradient boosting, weighted"]["mae"]
-        self.errors = {}          # station -> last 72 (model error, persistence error)
+        self.errors = {}
         self.total = {"model": 0.0, "persistence": 0.0, "n": 0}
         self.state = "OK"
 
     def update(self, twin):
-        """Compare the forecasts made 3 hours ago with the values that just arrived."""
         if twin.now is None:
             return []
         events = []
@@ -76,7 +59,6 @@ class FidelityMonitor:
                 if node["mae_model_72h"] > DRIFT_FACTOR * self.reference:
                     too_high.append(st)
 
-        # Station anomaly: one station much worse than the check error AND than the other stations
         maes = {st: twin.graph.nodes[st].get("mae_model_72h") for st in twin.stations}
         for st in twin.stations:
             node = twin.graph.nodes[st]
@@ -92,8 +74,6 @@ class FidelityMonitor:
                 events.append(twin.add_event("anomaly_end", st, "forecast error back in line with the other stations"))
             node["anomaly"] = anomaly
 
-        # Model state machine: OK <-> Drift (a city-wide rise of the error).
-        # Stations with an anomaly are left out: a broken sensor is not drift.
         too_high = [st for st in too_high if not twin.graph.nodes[st]["anomaly"]]
         if self.state == "OK" and len(too_high) >= DRIFT_STATIONS:
             self.state = "Drift"
