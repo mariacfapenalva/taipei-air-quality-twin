@@ -1,11 +1,3 @@
-"""
-Test the fidelity and drift monitor over the whole replay (February to April 2025).
-
-Run normally:            python twin/test_fidelity.py
-Run with a broken sensor: python twin/test_fidelity.py broken
-  (from 1 March, Shilin's PM2.5 sensor reports 25 ug/m3 too much, to check that
-   the twin finds a single faulty sensor and does not mistake it for drift)
-"""
 import sys
 
 import pandas as pd

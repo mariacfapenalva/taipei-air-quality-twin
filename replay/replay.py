@@ -6,9 +6,9 @@ import pandas as pd
 import paho.mqtt.client as mqtt
 
 DATA_FILE = os.getenv("DATA_FILE", "data/processed/readings.csv.gz")
-REPLAY_START = os.getenv("REPLAY_START", "2025-02-01 00:00")   # Taipei time
-REPLAY_END = os.getenv("REPLAY_END", "2025-04-30 23:00")       # Taipei time
-REPLAY_SPEED = float(os.getenv("REPLAY_SPEED", "3600"))        # 3600 = one data hour per second
+REPLAY_START = os.getenv("REPLAY_START", "2025-02-01 00:00")
+REPLAY_END = os.getenv("REPLAY_END", "2025-04-30 23:00")
+REPLAY_SPEED = float(os.getenv("REPLAY_SPEED", "3600"))
 MQTT_HOST = os.getenv("MQTT_HOST", "localhost")
 MQTT_PORT = int(os.getenv("MQTT_PORT", "1883"))
 
@@ -23,7 +23,6 @@ period = period.sort_values(["timestamp", "sensor_id"])
 print("Readings to replay:", len(period))
 print("This will take about", (end - start).total_seconds() / REPLAY_SPEED, "seconds")
 
-# ---------------- 2. Connect to the broker ----------------
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 for attempt in range(30):
     try:
@@ -44,8 +43,8 @@ START_DELAY = float(os.getenv("START_DELAY", "10"))
 print(f"Waiting {START_DELAY} seconds so the twin can get ready")
 time.sleep(START_DELAY)
 
-T0 = start              
-t0 = time.monotonic()    
+T0 = start
+t0 = time.monotonic()
 for T in all_hours:
     send_at = t0 + (T - T0).total_seconds() / REPLAY_SPEED
     wait = send_at - time.monotonic()
@@ -71,7 +70,7 @@ for T in all_hours:
     n = 0 if group is None else len(group)
     print(f"{time.monotonic() - t0:6.2f} s   replaying {T}   ({n} readings)")
 
-time.sleep(1)          
+time.sleep(1)
 client.loop_stop()
 client.disconnect()
 print("Done")
